@@ -63,12 +63,11 @@ footer{background:var(--or);color:var(--ink);padding:clamp(48px,6vw,88px) var(--
 .credits{display:flex;flex-wrap:wrap;gap:6px 32px;justify-content:space-between;font-size:14px;line-height:1.5}
 .sdg{padding:clamp(36px,4.5vw,56px) var(--gut)}
 .sdg-in{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:clamp(20px,3vw,40px);align-items:center}
-.sdg-tile{width:96px;height:96px;background:#4C9F38;border-radius:12px;display:flex;flex-direction:column;justify-content:space-between;padding:12px 14px;color:#fff}
-.sdg-tile small{font:600 13px/1 var(--fb)}
-.sdg-tile b{font:800 56px/.8 var(--fd)}
+.sdg-canh,.sdg-canh:hover{display:block;width:clamp(190px,19vw,240px);height:auto;min-height:0;padding:0;border:0;border-radius:22px;background:#4C9F38;overflow:hidden}
+.sdg-canh svg{display:block;width:100%;height:auto}
 .sdg h2{font-size:clamp(21px,2.1vw,27px);margin-bottom:8px}
 .sdg p{margin:0;font-size:15.5px;color:var(--mute);max-width:68ch}
-@media(max-width:820px){.sdg-in{grid-template-columns:auto minmax(0,1fr)}.sdg .btn{grid-column:1/-1;justify-self:start}.sdg-tile{width:76px;height:76px;padding:10px 11px}.sdg-tile b{font-size:42px}}
+@media(max-width:820px){.sdg-in{grid-template-columns:auto minmax(0,1fr)}.sdg .btn{grid-column:1/-1;justify-self:start}.sdg-canh,.sdg-canh:hover{width:170px}}
 @media(max-width:520px){.sdg-in{grid-template-columns:1fr}}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}html.js [data-r]{opacity:1;transform:none}}
 
@@ -106,6 +105,13 @@ footer{background:var(--or);color:var(--ink);padding:clamp(48px,6vw,88px) var(--
 .bubble{position:absolute;left:14%;top:5%;z-index:4;background:var(--ink);color:#fff;border-radius:18px 18px 4px 18px;padding:11px 16px;font-size:15.5px;line-height:1.4;max-width:230px;opacity:0;transform:translateY(8px);transition:opacity .25s,transform .35s var(--ease);pointer-events:none}
 .bubble.show{opacity:1;transform:none}
 @media(max-width:820px){.hero{grid-template-columns:1fr;padding:0;min-height:0}.hero .txt{padding:44px var(--gut) 0}.try-it{margin-top:28px}.hstage{min-height:0;aspect-ratio:870/980;margin-top:20px}.ntf{left:max(var(--x),var(--gut));width:176px;font-size:13px;padding:10px 12px}.ntf b{font-size:12px}}
+/* màn mở đầu */
+#mo{position:fixed;inset:0;z-index:100;background:#4C9F38;overflow:hidden;cursor:pointer}
+#mo[hidden]{display:none}
+#mo-s{position:absolute;inset:0;width:100%;height:100%}
+#mo-cam{position:absolute;inset:0;background:var(--or);display:grid;place-items:center;clip-path:circle(0)}
+#mo-cam svg{width:min(78vw,1080px);height:auto;overflow:visible}
+#mo-bo,#mo-bo:hover{position:absolute;right:20px;bottom:max(20px,env(safe-area-inset-bottom));background:rgba(29,26,24,.82);color:#fff;font-size:15px;min-height:44px;padding:0 20px}
 /* story */
 .story{position:relative;height:380vh}
 .stage{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;display:grid;grid-template-columns:minmax(0,1.08fr) minmax(0,1fr);gap:clamp(24px,4vw,64px);padding:72px max(var(--gut),calc((100vw - 1160px)/2)) 0 0;background:var(--sb);transition:background-color .9s;--sb:#FFFFFF;--shd:#D3E4F7}
@@ -238,6 +244,95 @@ legend{font:700 clamp(22px,2.3vw,28px)/1.28 var(--fd);letter-spacing:-.02em;padd
 </style>
 </head>
 <body>
+<div id="mo" hidden><svg id="mo-s" viewBox="0 -64 1240 820" aria-hidden="true"><g id="mo-canh"><g id="mo-bong" fill="#3A7F2A"></g><path id="mo-nen" d="M-3000 566H4240" fill="none" stroke="#3A7F2A" stroke-width="7"/><g id="mo-bui" fill="#DDEBD5"></g><ellipse id="mo-vong" fill="none" stroke="#FFF9F2" cy="570"/><g fill="#FFF9F2"><path class="mo-c" d="M0.2 0Q-22.2 0 -40.3 -4.2Q-58.4 -8.4 -71.7 -16.9Q-84.9 -25.5 -92.6 -38.7Q-100.3 -52 -101.7 -69.4L-52.5 -85.8Q-51.5 -71.2 -44.1 -61.4Q-36.8 -51.6 -24.4 -46.9Q-12 -42.2 3.3 -42.2Q18 -42.2 27.9 -45.9Q37.8 -49.5 42.9 -55.3Q48 -61 48 -67.7Q48 -75.3 41.3 -80.4Q34.7 -85.5 23.2 -89.1Q11.7 -92.8 -3.7 -96.3Q-21.1 -100.5 -37.8 -105.3Q-54.6 -110.2 -68.2 -118.1Q-81.8 -125.9 -89.7 -138.3Q-97.5 -150.7 -97.5 -169.5Q-97.5 -190.8 -86.7 -206.5Q-75.9 -222.2 -54.9 -231.1Q-34 -240 -3.3 -240Q27 -240 48.3 -231.3Q69.6 -222.6 81.1 -207Q92.6 -191.5 93.7 -170.9L43.4 -156.6Q43.4 -166.7 40.1 -174.4Q36.8 -182.1 30.9 -187.2Q24.9 -192.2 16.2 -194.8Q7.5 -197.4 -3.7 -197.4Q-16.9 -197.4 -26.2 -194.3Q-35.4 -191.2 -39.9 -186.1Q-44.5 -181 -44.5 -174.4Q-44.5 -166 -37.3 -160.6Q-30.2 -155.2 -17.8 -151.6Q-5.4 -147.9 9.6 -144.4Q24.6 -141.3 40.6 -136.6Q56.7 -131.9 70.6 -124.2Q84.6 -116.5 93.1 -103.4Q101.7 -90.3 101.7 -70.5Q101.7 -49.2 90.3 -33.3Q79 -17.4 56.3 -8.7Q33.7 0 0.2 0Z"/><path class="mo-c" d="M-80.2 0V-47.3H-10.7Q8.2 -47.3 20.9 -55.3Q33.6 -63.3 40 -79.3Q46.4 -95.3 46.4 -119.3Q46.4 -138.5 42.4 -152.4Q38.4 -166.2 30.5 -175.1Q22.7 -184 10.5 -188.4Q-1.6 -192.7 -18 -192.7H-80.2V-240H-20.2Q24.5 -240 52.9 -225.8Q81.3 -211.6 94.4 -185.3Q107.5 -158.9 107.5 -122.2Q107.5 -93.8 100.7 -73.1Q94 -52.4 82.4 -38.4Q70.7 -24.4 55.6 -15.8Q40.5 -7.3 24 -3.6Q7.5 0 -8.9 0ZM-107.5 0V-240H-48.9V0Z"/><path class="mo-c" d="M-11 0Q-39.2 0 -61.9 -12.9Q-84.6 -25.8 -97.7 -51.8Q-110.8 -77.8 -110.8 -117.2Q-110.8 -146.2 -103.3 -168.8Q-95.8 -191.5 -80.8 -207.4Q-65.8 -223.3 -44 -231.6Q-22.2 -240 6.5 -240Q28.1 -240 45.7 -235.1Q63.3 -230.2 76.2 -221.2Q89.1 -212.1 96.3 -199.5Q103.4 -187 103.8 -171.3L50.8 -154.9Q50.4 -167.8 44.1 -176.5Q37.8 -185.2 27.4 -189.9Q16.9 -194.7 4 -194.7Q-14.1 -194.7 -26.5 -186.5Q-38.9 -178.3 -45.3 -161.5Q-51.8 -144.8 -51.8 -119.7Q-51.8 -100.8 -48.1 -86.7Q-44.5 -72.6 -37.2 -63.1Q-29.8 -53.7 -19.2 -49Q-8.5 -44.3 6.1 -44.3Q20.8 -44.3 31.4 -48.8Q42 -53.4 48.3 -62.8Q54.6 -72.2 54.9 -86.9H14.1V-126.6H110.8V-82V-4.9H72.4L71.7 -62.4H64.7Q58.8 -42.2 49.4 -28.3Q39.9 -14.3 25.3 -7.2Q10.6 0 -11 0Z"/><path class="mo-c" d="M-1.4 0Q-25.2 0 -42.8 -4.6Q-60.4 -9.2 -72.2 -18Q-83.9 -26.7 -90.5 -39.5Q-97.1 -52.3 -98.8 -68.3L-47.3 -84.6Q-46.6 -75 -43.2 -67.4Q-39.8 -59.7 -33.8 -54.4Q-27.7 -49.1 -19.2 -46.4Q-10.7 -43.7 0 -43.7Q12.4 -43.7 21.9 -47.5Q31.3 -51.2 36.4 -58.8Q41.6 -66.5 41.6 -77.9Q41.6 -92.1 31.5 -101.5Q21.3 -110.9 0.4 -114.5Q-20.6 -118 -53 -114.5V-146.1L24.9 -192V-195.2L-86.4 -194.1V-240H82.8V-187.7L9.6 -141.9V-138.3Q43.4 -140.8 62.8 -132.3Q82.1 -123.7 90.5 -108.4Q98.8 -93.2 98.8 -75.7Q98.8 -52.3 88 -35.4Q77.2 -18.5 54.9 -9.2Q32.7 0 -1.4 0Z"/></g>
+<g id="mo-vach" fill="none" stroke="#FFF9F2" stroke-width="8" stroke-linecap="round"><path d="M-92 -26 -122 -44M-104 2 -140 2M92 -26 122 -44M104 2 140 2"/></g>
+<g id="mo-giot" fill="#BFE0F7" stroke="#1D1A18" stroke-width="6"></g><g id="mo-ly"><g id="mo-quai"><path d="M50 -92C96 -99 96 -30 44 -34" fill="none" stroke="#1D1A18" stroke-width="13" stroke-linecap="round"/></g><path d="M-64 -120H58L49 -16Q47 0 32 0H-38Q-53 0 -55 -16Z" fill="#FF5A1F" stroke="#1D1A18" stroke-width="11" stroke-linejoin="round"/></g></g></svg>
+<div id="mo-cam"><svg viewBox="-20 -215 1173 300" aria-hidden="true"><g fill="#FFF7F0"><path class="mo-w" d="M9 -93.8H81.9V-66.7H9ZM43 0V-29.9H86.7Q98.9 -29.9 107 -35Q115 -40 119 -50.1Q123.1 -60.3 123.1 -75.4Q123.1 -87.6 120.5 -96.4Q118 -105.1 112.9 -110.7Q107.9 -116.4 100.2 -119.1Q92.5 -121.9 82.1 -121.9H43V-151.8H80.7Q109 -151.8 127 -142.8Q144.9 -133.9 153.3 -117.2Q161.7 -100.5 161.7 -77.3Q161.7 -59.3 157.3 -46.2Q153 -33.1 145.6 -24.3Q138.2 -15.4 128.7 -10Q119.1 -4.6 108.7 -2.3Q98.2 0 87.9 0ZM25.8 0V-151.8H62.8V0Z"/><path class="mo-w" d="M205.6 3.2Q195.5 3.2 187.7 -0.8Q179.9 -4.8 175.5 -12.5Q171.1 -20.2 171.1 -31.3Q171.1 -41.6 175.1 -48.4Q179.2 -55.2 186.9 -59.2Q194.6 -63.2 205.4 -65.9Q216.2 -68.5 230 -70.6Q236.7 -71.8 241.2 -72.8Q245.6 -73.8 247.9 -76.1Q250.2 -78.4 250.2 -82.8Q250.2 -88.5 246.1 -92.7Q242 -96.8 232.8 -96.8Q226.3 -96.8 221.1 -94.5Q216 -92.2 212.3 -87.9Q208.6 -83.5 206.8 -77.3L174.1 -86.9Q177.1 -96.6 182.5 -103.7Q187.9 -110.9 195.5 -115.6Q203.1 -120.3 212.9 -122.5Q222.6 -124.7 233.7 -124.7Q252.1 -124.7 263.7 -118.8Q275.3 -112.9 280.9 -100.6Q286.6 -88.3 286.6 -69V-50.4Q286.6 -42.1 286.9 -33.7Q287.3 -25.3 287.8 -16.9Q288.4 -8.5 289.3 0H256.7Q255.8 -5.3 254.8 -12.8Q253.9 -20.2 253.5 -28.1H249.1Q245.9 -19.3 239.8 -12.1Q233.7 -4.8 225.1 -0.8Q216.4 3.2 205.6 3.2ZM222.4 -23Q226.6 -23 230.8 -24.5Q235.1 -26 239 -28.6Q242.9 -31.3 246.1 -35.2Q249.3 -39.1 250.9 -43.7L250.5 -61.9L255.5 -60.7Q251.2 -58 245.9 -56.4Q240.6 -54.7 235.2 -53.8Q229.8 -52.9 224.6 -51.9Q219.4 -50.8 215.4 -49.2Q211.4 -47.6 209.1 -44.9Q206.8 -42.1 206.8 -37.3Q206.8 -30.8 211.1 -26.9Q215.5 -23 222.4 -23ZM233.7 53.1Q223.1 53.1 217.5 48.6Q211.8 44.2 211.8 35.9Q211.8 27.1 217.5 22.7Q223.1 18.2 233.7 18.2Q244.5 18.2 250.1 22.7Q255.8 27.1 255.8 35.7Q255.8 44.2 250.1 48.6Q244.5 53.1 233.7 53.1ZM196.9 -167.7H218.7Q218.3 -162.4 221.5 -158.7Q224.7 -155 233 -155Q241.3 -155 244 -158.7Q246.8 -162.4 246.3 -167.7H268.4Q269.6 -155.9 265.3 -148.7Q261.1 -141.5 252.5 -138Q244 -134.6 232.3 -134.6Q220.6 -134.6 212.2 -138Q203.8 -141.5 199.6 -148.7Q195.5 -155.9 196.9 -167.7Z"/><path class="mo-w" d="M352.1 3Q330.7 3 320.6 -8.4Q310.5 -19.8 310.5 -44.9V-92.5H293.2L293.9 -121.2H306.4Q313.7 -121.4 317.5 -123.5Q321.3 -125.6 322.2 -131.3L325.2 -148.3H346.2V-121.4H375.4V-91.3H346.2V-46.5Q346.2 -38.6 349.9 -35Q353.7 -31.3 361.6 -31.3Q365.9 -31.3 369.8 -32.2Q373.8 -33.1 376.3 -34.7V-0.5Q368.9 1.8 362.8 2.4Q356.7 3 352.1 3Z"/><path class="mo-w" d="M423.2 0 463.2 -60.7 423.4 -121.4H466L486 -76.8H490.4L510.4 -121.4H552.9L512.9 -60.7L553.2 0H510.8L490.4 -45.1H486L466 0Z"/><path class="mo-w" d="M602.4 3.2Q580.8 3.2 569.8 -11.4Q558.9 -26 558.9 -55.9V-121.4H596.2V-60.7Q596.2 -43.7 601.2 -35.3Q606.3 -26.9 616.6 -26.9Q622.8 -26.9 627.3 -30Q631.8 -33.1 634.9 -38.8Q638 -44.4 639.5 -51.8Q641 -59.1 641 -67.9V-121.4H678V-49.2V0H648.6L647.9 -37.5H643.3Q639.9 -23.2 634.7 -14.1Q629.5 -5.1 621.7 -0.9Q613.9 3.2 602.4 3.2Z"/><path class="mo-w" d="M753.2 3.2Q734.9 3.2 720.7 -3.9Q706.6 -11 698.5 -25.3Q690.5 -39.6 690.5 -61Q690.5 -82.3 698.5 -96.5Q706.6 -110.6 720.8 -117.6Q735.1 -124.7 753.5 -124.7Q771.9 -124.7 786.1 -117.5Q800.4 -110.4 808.5 -96.3Q816.5 -82.1 816.5 -60.7Q816.5 -38.9 808.2 -24.6Q799.9 -10.3 785.6 -3.6Q771.2 3.2 753.2 3.2ZM754.4 -23.7Q762.7 -23.7 768.2 -27.5Q773.7 -31.3 776.5 -39.1Q779.2 -46.9 779.2 -58.4Q779.2 -70.6 776.2 -79Q773.3 -87.4 767.4 -91.9Q761.5 -96.4 752.3 -96.4Q744.5 -96.4 738.9 -92.6Q733.2 -88.8 730.5 -81Q727.7 -73.1 727.7 -61.4Q727.7 -42.6 734.7 -33.1Q741.8 -23.7 754.4 -23.7ZM714.4 -132.2V-159.2L753.5 -179.9L792.4 -159.2V-132.2L753.5 -153.2ZM764.5 -188.8H736.7L754.2 -228.9H790.3Z"/><path class="mo-w" d="M828.9 0V-73.1V-121.4H858.8L859.3 -85.8H863.9Q866.9 -98.7 872.4 -107.4Q877.9 -116.2 886.4 -120.4Q894.9 -124.7 906.4 -124.7Q927.8 -124.7 939 -109.7Q950.1 -94.8 950.1 -62.1V0H912.9V-58Q912.9 -76.8 907.5 -85.4Q902.1 -94.1 891.5 -94.1Q882.7 -94.1 877.1 -88.8Q871.5 -83.5 868.7 -74.8Q866 -66 866 -55.2V0Z"/><path class="mo-w" d="M1016.6 42.6Q996.4 42.6 983.4 39.4Q970.4 36.3 964.4 30.2Q958.4 24.2 958.4 15.4Q958.4 4.8 966.8 -1.8Q975.2 -8.5 991.5 -9.4V-14.3Q978.9 -14.3 972.1 -16.8Q965.3 -19.3 965.3 -26.2Q965.3 -32.7 972 -38Q978.7 -43.2 994.1 -46.2V-51.1Q980 -52.2 971.8 -60.4Q963.5 -68.5 963.5 -81.9Q963.5 -93.2 969.9 -102.5Q976.4 -111.8 989.2 -117.4Q1002.1 -123.1 1021.4 -123.1H1084.5V-95.2L1046 -100.3V-94.8Q1061 -92.7 1067.4 -87.9Q1073.9 -83 1073.9 -74.3Q1073.9 -65.1 1067.5 -58Q1061.2 -50.8 1049.7 -46.8Q1038.2 -42.8 1022.4 -42.8Q1019.6 -42.8 1016.3 -43Q1012.9 -43.2 1004 -44.2Q1000.3 -40.9 998.2 -38.8Q996.1 -36.6 996.1 -34.7Q996.1 -33.4 997.3 -32.4Q998.4 -31.5 1000.6 -31.2Q1002.8 -30.8 1005.3 -30.8H1042.4Q1047 -30.8 1054.4 -30.2Q1061.9 -29.7 1069.4 -26.7Q1076.9 -23.7 1082 -17Q1087.2 -10.3 1087.2 2.1Q1087.2 15.6 1079.6 24.7Q1072 33.8 1056.4 38.2Q1040.8 42.6 1016.6 42.6ZM1021.4 13.1Q1034.8 13.1 1042.1 11.7Q1049.5 10.3 1052.4 7.4Q1055.2 4.4 1055.2 0Q1055.2 -4.1 1053.6 -6.6Q1052 -9 1049.5 -9.9Q1047 -10.8 1044.3 -11Q1041.7 -11.3 1039.8 -11.3H1010.2Q1001.7 -11.3 997.6 -7.2Q993.6 -3.2 993.6 2.1Q993.6 6.4 996.4 8.9Q999.1 11.3 1005.2 12.2Q1011.3 13.1 1021.4 13.1ZM1019.8 -61.2Q1029.7 -61.2 1034.7 -66.5Q1039.6 -71.8 1039.6 -79.8Q1039.6 -88.5 1034.5 -94.2Q1029.5 -99.8 1020.1 -99.8Q1010.6 -99.8 1005.3 -94.2Q1000 -88.5 1000 -79.8Q1000 -74.5 1002.3 -70.3Q1004.6 -66 1009 -63.6Q1013.4 -61.2 1019.8 -61.2Z"/><path class="mo-w" d="M1112.5 3Q1100.6 3 1094.7 -2.1Q1088.8 -7.1 1088.8 -17.7Q1088.8 -28.5 1094.7 -33.6Q1100.6 -38.6 1112.5 -38.6Q1124.7 -38.6 1130.7 -33.6Q1136.7 -28.5 1136.7 -17.7Q1136.7 3 1112.5 3Z"/></g></svg></div><button type="button" id="mo-bo">Bỏ qua</button></div>
+<script>
+{ /* màn mở đầu: S, D, G tung chiếc ly cho nhau, số 3 đỡ không nổi nên đặt xuống. Không hiện khi mở thẳng một mục, khi quay lại từ trang khác, hoặc khi máy tắt chuyển động. */
+const $=i=>document.getElementById(i),mo=$('mo'),D=document;
+let tu='';try{tu=D.referrer&&new URL(D.referrer).host===location.host&&new URL(D.referrer).pathname!==location.pathname}catch{}
+if(location.hash||tu||matchMedia('(prefers-reduced-motion: reduce)').matches)mo.remove();
+else{mo.hidden=false;D.documentElement.style.overflow='hidden';
+const chu=[...D.querySelectorAll('.mo-c')],tu2=[...D.querySelectorAll('.mo-w')],ly=$('mo-ly'),cam=$('mo-cam'),vach=$('mo-vach'),svg=$('mo-s'),X=[190,416,646,868],LX=1078,DAT=566,CAO=240,cl=(v,a=0,b=1)=>Math.max(a,Math.min(b,v)),sg=(t,a,b)=>cl((t-a)/(b-a)),mm=p=>p*p*(3-2*p),lo=(a,b,p)=>a+(b-a)*p,rung=(x,f,d)=>x<0?0:Math.exp(-d*x)*Math.sin(x*f*6.283);
+if(innerWidth<innerHeight)svg.setAttribute('viewBox','60 -100 1140 1040');
+const bong=X.map(x=>{const e=D.createElementNS('http://www.w3.org/2000/svg','ellipse');e.setAttribute('cy',DAT+16);e.setAttribute('ry',11);e.setAttribute('cx',x);$('mo-bong').append(e);return e});
+/* Chiếc ly theo trọng lực thật. Lúc nằm trên đầu chữ, ly dính vào chữ: chữ lún rồi bung thẳng, ly rời ra đúng vận tốc của cú bung.
+   Trên không: dài ra theo hướng bay, trở lại bình thường ở đỉnh cung, quai và nước trễ một nhịp. Càng về sau lún càng sâu, tung càng cao; số 3 bị đè mạnh nhất nên tung cao nhất, và ly rơi thẳng xuống đất cái ầm. */
+const G=5200,LUN=[84,104,126,172],CA=[128,160,196,450],DU=[14,16,18,34],GIU=[.03,.04,.06,.2],P=[];
+const tren=()=>{const m=svg.getScreenCTM();return m?-m.f/m.d:0};
+{const cao0=DAT-CAO-(tren()-30),rot=Math.sqrt(2*cao0/G);let vv=G*rot,t=Math.max(.86,.3+rot);P.roi=[t-rot,t,cao0];
+for(let i=0;i<4;i++){const v=Math.sqrt(2*G*CA[i]),a=LUN[i]*1.571/vv,b=(LUN[i]+DU[i])*1.571/v,roi=i<3?DU[i]:CAO+DU[3]-5,bay=(v+Math.sqrt(v*v+2*G*roi))/G;P.push({c:t,a,g:GIU[i],b,r:t+a+GIU[i]+b,v,bay});t+=a+GIU[i]+b+bay;vv=Math.sqrt(v*v+2*G*roi)}
+P.push({c:t})}
+const C3=P[3].c,TUNG=P[3].r,AM=P[4].c,LOE=AM+.3,KIN=LOE+.52,CHU=KIN-.1,MOW=CHU+1.42,HET=MOW+.62;
+const dau=(i,sy,g)=>{const r=g*Math.PI/180;return[X[i]+Math.sin(r)*CAO*sy,DAT-Math.cos(r)*CAO*sy+5]};
+const giot=[[-26,1.13,9],[6,1.2,12],[30,1.09,7]].map(()=>{const e=D.createElementNS('http://www.w3.org/2000/svg','path');$('mo-giot').append(e);return e});
+/* dáng của chữ i ở thời điểm t: [độ cao, độ nghiêng, nhấc khỏi đất] */
+const dang=(i,t)=>{const vao=t-.06-i*.08,p=P[i],c=t-p.c;let sy=vao<=0?.001:1-Math.exp(-7*vao)*Math.cos(vao*13),g=0,dy=0;
+  /* thấy ly bay tới thì vươn lên và ngả về phía nó */
+  const don=mm(sg(t,p.c-.3,p.c-.04))*(c<0?1:Math.max(0,1-c/.05));sy*=1+.05*don;g-=(i?6:0)*mm(sg(t,p.c-.34,p.c-.06))*(c<0?1:Math.exp(-c*22));
+  if(c>=0){const {a,g:gi,b,r}=p,h=c-a-gi,L=LUN[i]/CAO,U=DU[i]/CAO,nen=i===3?.035*mm(cl((c-a)/gi)):0;
+    if(c<a)sy=1-L*Math.sin(c/a*1.571);else if(h<0)sy=1-L-nen;else if(t<r)sy=1-L-nen+(L+nen+U)*(1-Math.cos(h/b*1.571));
+    else{const q=t-r;sy=1+U*Math.exp(-q*(i===3?7:12))+rung(q,2.5,6)*(i===3?.17:.13)}
+    if(i===3){g+=t<r?Math.sin(c*62)*1.7*cl((c-a)/.06)*(h<0?1:0)+lo(-4,8,mm(sg(t,p.c+a+gi*.5,r))):8*Math.exp(-(t-r)*7)*Math.cos((t-r)*11)}
+    else{if(t<r)g+=lo(-5,9,mm(sg(t,p.c+a*.6,r)))*sg(c,0,.05);else g+=9*Math.exp(-(t-r)*7)*Math.cos((t-r)*11);
+      /* ba chữ kia nghiêng qua nhìn số 3 bị đè */g+=mm(sg(t,C3+.04,C3+.24))*(1-mm(sg(t,TUNG,TUNG+.16)))*[4,7,10][i]}}
+  /* ly bay mất hút: cả nhóm rướn lên ngóng theo, rồi rụt người lại trước cú rơi */
+  const ngong=mm(sg(t,TUNG+.14+(3-i)*.03,TUNG+.4+(3-i)*.03)),rut=mm(sg(t,AM-.17,AM-.03));sy*=1+.08*ngong*(1-rut)-.17*rut*(t<AM?1:0);g+=ngong*(1-rut)*[5,4,3,3][i]-(t<AM?rut*[3,4,6,9][i]:0);
+  /* ẦM: mặt đất hất cả nhóm lên, ai gần thì văng cao và sớm hơn */
+  const n=t-AM-[.13,.09,.05,.015][i];
+  if(t>=AM&&n<0){sy=.83;g=-[3,4,6,9][i]}
+  if(n>=0){const T=[.36,.41,.46,.52][i],h=[58,88,122,168][i],q=n/T;if(q<1){dy=-h*4*q*(1-q);sy=lo(.83,1+.17*Math.abs(1-2*q),cl(n/.045));g=-[4,6,9,15][i]*Math.cos(q*1.571)*(q<.12?lo(.6,1,q/.12):1)}else{sy=1-rung(n-T,2.6,7)*[.2,.24,.28,.36][i];g=0}}
+  return[sy,g,dy]};
+/* bụi và nước văng ra lúc ly chạm đất */
+const N='http://www.w3.org/2000/svg',bui=[-1,-.72,-.46,.46,.72,1].map((h,i)=>{const e=D.createElementNS(N,'circle');$('mo-bui').append(e);return[e,h,[30,42,26,28,44,32][i]]}),toe=[[-520,1250,11],[-300,1620,14],[-90,1900,10],[130,1780,13],[330,1500,9],[560,1180,12]].map(v=>{const e=D.createElementNS(N,'path');$('mo-giot').append(e);return[e,...v]});
+const tam=tu2.map(e=>{const b=e.getBBox();return+(b.x+b.width/2).toFixed(1)});
+const veGiot=(e,x,y,r,vx,vy)=>{const k=1+Math.min(.6,Math.hypot(vx,vy)/2600);e.setAttribute('d',`M0 ${-r}A${r} ${r} 0 1 1 0 ${r}A${r} ${r} 0 1 1 0 ${-r}Z`);e.setAttribute('transform',`translate(${x.toFixed(1)} ${y.toFixed(1)}) rotate(${(Math.atan2(vx,-vy)*57.3).toFixed(1)}) scale(${(1/Math.sqrt(k)).toFixed(2)} ${k.toFixed(2)})`)};
+const ve=t=>{const S=chu.map((e,i)=>{const[sy,g,dy]=dang(i,t),sx=Math.pow(1/Math.max(.3,sy),.42);e.setAttribute('transform',`translate(${X[i]} ${(DAT+dy).toFixed(1)}) rotate(${g.toFixed(2)}) scale(${(sy<.01?0:sx).toFixed(3)} ${sy.toFixed(3)})`);
+    bong[i].setAttribute('rx',Math.max(0,(t<.06+i*.08?0:92)*sx*(1+dy/440)).toFixed(1));return[sy,g]});
+  let x=X[0],y=-999,g=0,vx=0,vy=0,bep=0,day=0,bay=-1;
+  if(t<P.roi[1]){const q=Math.max(0,t-P.roi[0]);y=DAT-CAO+5-P.roi[2]+G*q*q/2;vy=G*q;g=-9*(1-q/(P.roi[1]-P.roi[0]))}
+  else if(t<AM){let i=3;while(t<P[i].c)i--;const p=P[i];
+    if(t<p.r){[x,y]=dau(i,S[i][0],S[i][1]);g=S[i][1];const c=t-p.c;bep=(i===3?.24:.17)*Math.sin(cl(c/(p.a*2+p.g))*3.142)}
+    else{const[a0,b0]=dau(i,1+DU[i]/CAO,i===3?8:9),[a1,b1]=i===3?[LX,DAT]:dau(i+1,1.05,-6),T=P[i+1].c-p.r,q=t-p.r,k=q/T,vv=(b1-b0-G*T*T/2)/T;x=lo(a0,a1,k);y=b0+vv*q+G*q*q/2;vx=(a1-a0)/T;vy=vv+G*q;
+      /* ngả ra sau lúc bay lên, chúi tới lúc rơi, rồi khớp với độ nghiêng của chữ đón nó */g=i===3?lo(8,0,mm(k))-9*Math.sin(k*6.283):lo(9,-6,mm(k))-13*Math.sin(k*6.283)}}
+  else{x=LX;y=DAT;const c=t-AM;/* bẹp dí, đứng hình hai khung rồi mới bung lên, nảy nhẹ một cái */bep=c<.055?.46:.46*Math.exp(-(c-.055)*9)*Math.cos((c-.055)*24);const n=c-.12;if(n>0&&n<.3){y-=34*4*(n/.3)*(1-n/.3);g=-7*Math.sin(n/.3*3.142)}else if(n>=.3)bep+=.12*Math.exp(-(n-.3)*12)*Math.cos((n-.3)*26)}
+  /* kéo dài theo hướng bay, giữ nguyên thể tích */
+  const toc=Math.hypot(vx,vy),k=1+Math.min(.4,Math.max(0,toc-520)/5200),hu=Math.atan2(vx,-vy)*57.3;
+  ly.setAttribute('transform',`translate(${x.toFixed(1)} ${y.toFixed(1)}) rotate(${g.toFixed(1)} 0 -60) translate(0 -60) rotate(${(hu-g).toFixed(1)}) scale(${(1/Math.sqrt(k)).toFixed(3)} ${k.toFixed(3)}) rotate(${(g-hu).toFixed(1)}) translate(0 60) scale(${(1+bep*.62).toFixed(3)} ${(1-bep).toFixed(3)})`);
+  /* quai trễ theo: bay lên thì xệ xuống, rơi thì hất lên, chạm thì giật */
+  $('mo-quai').setAttribute('transform',`rotate(${cl(-vy/1500*13+bep*55,-24,26).toFixed(1)} 50 -64)`);
+  /* vài giọt nước tung lên cao hơn ly một chút rồi rơi lại vào ly */
+  giot.forEach((e,n)=>{let ok=0;for(let i=0;i<3;i++){const p=P[i],[ox,m,r]=[[-26,1.1,9],[8,1.17,12],[32,1.06,7]][n],q=t-p.r;if(q<.02)continue;const[a0,b0]=dau(i,1+DU[i]/CAO,9),T=P[i+1].c-p.r,v=-p.v*m,Y=b0-112+v*q+G*q*q/2,XX=a0+ox+(X[i+1]-24-a0)/T*q*.98,vyy=v+G*q;if(Y>y-104||q>T+.16)continue;ok=1;const kk=1+Math.min(.5,Math.abs(vyy)/2600);e.setAttribute('d',`M0 ${-r}A${r} ${r} 0 1 1 0 ${r}A${r} ${r} 0 1 1 0 ${-r}Z`);e.setAttribute('transform',`translate(${XX.toFixed(1)} ${Y.toFixed(1)}) rotate(${(Math.atan2((X[i+1]-a0)/T,-vyy)*57.3).toFixed(1)}) scale(${(1/Math.sqrt(kk)).toFixed(2)} ${kk.toFixed(2)})`)}e.style.opacity=ok});
+  const am=t-AM;toe.forEach(([e,a,b,r])=>{const q=am-.03,Y=DAT-104-b*q+G*q*q/2;const ok=q>0&&Y<DAT-6;e.style.opacity=+ok;if(ok)veGiot(e,LX+a*q,Y,r,a,-b+G*q)});
+  bui.forEach(([e,h,r])=>{const q=cl(am/.55),k=1-Math.pow(1-q,3);e.setAttribute('cx',(LX+h*(60+150*k)).toFixed(1));e.setAttribute('cy',(DAT-6-r*.5*k-26*k*(1.2-Math.abs(h))).toFixed(1));e.setAttribute('r',am<0?0:(r*(.35+.65*k)*(1-q*q)).toFixed(1));e.style.opacity=am<0?0:.95*(1-q*q)});
+  const vg=cl(am/.42),vo=$('mo-vong');vo.setAttribute('cx',LX);vo.setAttribute('rx',(70+430*(1-Math.pow(1-vg,2.4))).toFixed(0));vo.setAttribute('ry',(10+34*(1-Math.pow(1-vg,2.4))).toFixed(0));vo.setAttribute('stroke-width',(13*(1-vg)).toFixed(1));vo.style.opacity=am<0||vg>=1?0:1-vg;
+  /* mặt đất võng xuống dưới chiếc ly rồi rung */
+  const vong=am<0?0:Math.exp(-am*8)*Math.cos(am*34)*30;$('mo-nen').setAttribute('d',`M-3000 566H${LX-260}Q${LX-110} 566 ${LX} ${(566+vong).toFixed(1)}Q${LX+110} 566 ${LX+260} 566H4240`);
+  const v=sg(t,AM,AM+.3);vach.setAttribute('transform',`translate(${LX} ${DAT-40}) scale(${(1+v*1.1).toFixed(2)})`);vach.style.opacity=am<0||v>=1?0:1-v*v;
+  const lac=am<0?0:Math.exp(-am*7.5);$('mo-canh').setAttribute('transform',`translate(${(Math.sin(am*71)*13*lac).toFixed(1)} ${((rung(t-C3,7,13)*10)+Math.cos(am*58)*27*lac).toFixed(1)})`);
+  /* màu cam trào ra từ chiếc ly, lan kín màn hình; rồi trang web mở ra từ chính điểm đó */
+  const m=svg.getScreenCTM(),px=m.a*LX+m.e,py=m.d*(DAT-55)+m.f,xa=Math.hypot(Math.max(px,innerWidth-px),Math.max(py,innerHeight-py))+30,l=sg(t,LOE,KIN),r=xa*Math.pow(l,1.7);
+  cam.style.clipPath=l>=1?'none':`circle(${(l?r+16:0).toFixed(0)}px at ${px.toFixed(0)}px ${py.toFixed(0)}px)`;
+  /* tên web: từng chữ rơi xuống, chạm thì lún rồi bật thẳng; dấu chấm rơi sau cùng, trang web mở ra từ chính dấu chấm */
+  const mc=cam.firstElementChild.getScreenCTM(),xa2=Math.max(760,mc.f/mc.d+90);
+  tu2.forEach((e,i)=>{const cuoi=i===tu2.length-1,q=t-CHU-i*.045-(cuoi?.13:0),T=cuoi?.34:.26,x=tam[i];let y=0,k=1;if(q<T){const p=cl(q/T);y=-xa2*(1-p*p);k=1+.22*p}else k=1-Math.exp(-(q-T)*9)*Math.cos((q-T)*21)*(cuoi?.5:.24);
+    e.setAttribute('transform',`translate(${x} ${y.toFixed(1)}) scale(${Math.pow(1/k,.5).toFixed(3)} ${k.toFixed(3)}) translate(${-x} 0)`);e.style.opacity=q>0?1:0});
+  const w=sg(t,MOW,HET);if(w>0){const b=tu2[tu2.length-1].getBoundingClientRect(),X1=b.left+b.width/2,Y1=b.top+b.height/2;lo2(X1,Y1,b.width*.42*Math.min(1,w*9)+(Math.hypot(Math.max(X1,innerWidth-X1),Math.max(Y1,innerHeight-Y1))+20)*Math.pow(w,1.8))}};
+/* khoét một lỗ tròn trên màn mở đầu để thấy trang phía sau */
+const lo2=(x,y,r)=>{mo.style.clipPath=`path(evenodd,"M0 0H${innerWidth}V${innerHeight}H0ZM${(x-r).toFixed(1)} ${y.toFixed(1)}a${r.toFixed(1)} ${r.toFixed(1)} 0 1 0 ${(2*r).toFixed(1)} 0a${r.toFixed(1)} ${r.toFixed(1)} 0 1 0 ${(-2*r).toFixed(1)} 0Z")`};
+let t0=0,t=0,raf=0,xong=false;
+const tha=()=>{D.documentElement.style.overflow='';mo.style.pointerEvents='none'},het=()=>{cancelAnimationFrame(raf);tha();mo.remove();removeEventListener('keydown',phim);removeEventListener('wheel',dong)};
+/* bỏ qua: mở ngay từ giữa màn hình */
+const dong=()=>{if(xong)return;xong=true;cancelAnimationFrame(raf);tha();const x=innerWidth/2,y=innerHeight/2,xa=Math.hypot(x,y)+10;let b=0;const f=n=>{if(!b)b=n;const q=cl((n-b)/420);lo2(x,y,xa*Math.pow(q,1.6)+1);if(q<1)requestAnimationFrame(f);else het()};requestAnimationFrame(f)};
+const phim=e=>{if(e.key!=='Tab')dong()};
+/* web chưa tải xong thì đứng chờ ở tên web, tối đa thêm 5 giây */
+const chay=n=>{if(!t0)t0=n;t=(n-t0)/900;if(t>MOW&&!xong){if(D.readyState!=='complete'&&t<MOW+5.5){ve(MOW);raf=requestAnimationFrame(chay);return}xong=true;t0=n-MOW*900;t=MOW;tha()}ve(Math.min(t,HET));if(t>=HET)return het();raf=requestAnimationFrame(chay)};
+ve(0);raf=requestAnimationFrame(chay);mo.addEventListener('click',dong);addEventListener('keydown',phim);addEventListener('wheel',dong,{passive:true});
+window.__mo=t=>{cancelAnimationFrame(raf);ve(t);return{P,C3,TUNG,AM,LOE,HET}}}
+}
+</script>
+
 <nav class="nav" id="nav" aria-label="Điều hướng"><div class="bar">
   <a class="logo" href="#top"><img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='17' fill='%23FF5A1F'/%3E%3Cpath d='M14 22H42L39.6 47Q39 52 34 52H22Q17 52 16.4 47Z' fill='%23fff'/%3E%3Cpath d='M42 28C53 28 53 44 40.5 44' fill='none' stroke='%23fff' stroke-width='5' stroke-linecap='round'/%3E%3C/svg%3E" alt="" width="32" height="32">Đặt xuống</a>
   <button class="tog" id="tog" type="button" aria-expanded="false" aria-controls="menu">Menu</button>
@@ -374,12 +469,54 @@ legend{font:700 clamp(22px,2.3vw,28px)/1.28 var(--fd);letter-spacing:-.02em;padd
 </footer>
 <section class="sdg" aria-labelledby="sdg-h">
   <div class="wrap sdg-in">
-    <div class="sdg-tile" aria-hidden="true"><small>SDG</small><b>3</b></div>
+    <button type="button" class="sdg-canh" id="sdg-canh" aria-label="Chữ SDG 3 đang đi bộ, bấm để nó nhảy lên"><svg viewBox="0 0 260 372" aria-hidden="true">
+      <circle cx="186" cy="112" r="44" fill="#6DB65A"/>
+      <g id="sd-dat" stroke="#3A7F2A" stroke-width="5" stroke-linecap="round"></g>
+      <ellipse id="sd-bong" cx="118" cy="338" rx="52" ry="7" fill="#3A7F2A"/>
+      <g fill="none" stroke="#DDEBD5" stroke-width="17" stroke-linejoin="round" stroke-linecap="butt"><path id="sd-c2"/></g>
+      <g id="sd-nguoi" fill="#FFF9F2"><path class="sd-c" d="M-0.6 0Q-11.2 0 -19.1 -1.2Q-26.9 -2.4 -32.1 -4.6Q-37.4 -6.9 -40.3 -10.2Q-43.2 -13.5 -44 -17.6L-21.1 -21.9Q-20.7 -19.4 -19.2 -17.4Q-17.7 -15.4 -15 -14.1Q-12.3 -12.7 -8.5 -12Q-4.7 -11.3 -0 -11.3Q5.5 -11.3 9.7 -12.3Q13.9 -13.2 16.2 -15.2Q18.5 -17.2 18.5 -20.1Q18.5 -23.8 14 -26.2Q9.5 -28.7 0.2 -29.6Q-9.2 -30.5 -23.6 -29.6V-37.8L11.1 -49.6V-50.4L-38.5 -50.2V-62H36.9V-48.5L4.3 -36.6V-35.7Q19.3 -36.4 27.9 -34.2Q36.6 -32 40.3 -28Q44 -24.1 44 -19.6Q44 -13.5 39.2 -9.1Q34.3 -4.8 24.5 -2.4Q14.6 0 -0.6 0Z"/><path class="sd-c" d="M-4.9 0Q-17.4 0 -27.4 -2.5Q-37.4 -4.9 -43.2 -9.9Q-49 -14.9 -49 -22.5Q-49 -28 -45.7 -32.4Q-42.4 -36.7 -35.7 -39.7Q-29.1 -42.8 -19.4 -44.4Q-9.8 -46 2.9 -46Q12.4 -46 20.2 -45.1Q28 -44.1 33.7 -42.4Q39.4 -40.7 42.6 -38.2Q45.8 -35.8 45.9 -32.8L22.5 -29.7Q22.3 -32.2 19.5 -33.8Q16.7 -35.5 12.1 -36.4Q7.5 -37.3 1.8 -37.3Q-6.3 -37.3 -11.7 -35.7Q-17.2 -34.2 -20.1 -31Q-22.9 -27.7 -22.9 -22.9Q-22.9 -19.3 -21.3 -16.6Q-19.7 -13.9 -16.4 -12.1Q-13.2 -10.3 -8.5 -9.4Q-3.8 -8.5 2.7 -8.5Q9.2 -8.5 13.9 -9.4Q18.6 -10.2 21.4 -12Q24.2 -13.8 24.3 -16.6H6.3V-24.3H49V-15.7V-0.9H32L31.7 -12H28.6Q26 -8.1 21.8 -5.4Q17.7 -2.7 11.2 -1.4Q4.7 0 -4.9 0Z"/><path class="sd-c" d="M-35.8 0V-8.3H-4.8Q3.7 -8.3 9.3 -9.7Q15 -11.1 17.9 -13.9Q20.7 -16.7 20.7 -20.9Q20.7 -24.2 18.9 -26.7Q17.1 -29.1 13.6 -30.6Q10.2 -32.2 4.7 -33Q-0.7 -33.7 -8 -33.7H-35.8V-42H-9Q11 -42 23.6 -39.5Q36.3 -37 42.2 -32.4Q48 -27.8 48 -21.4Q48 -16.4 45 -12.8Q42 -9.2 36.8 -6.7Q31.6 -4.3 24.9 -2.8Q18.1 -1.3 10.7 -0.6Q3.3 0 -4 0ZM-48 0V-42H-21.8V0Z"/><path class="sd-c" d="M0.1 0Q-10.2 0 -18.6 -0.8Q-27 -1.5 -33.1 -3.1Q-39.3 -4.7 -42.8 -7.1Q-46.4 -9.5 -47 -12.7L-24.3 -15.7Q-23.8 -13 -20.4 -11.3Q-17 -9.5 -11.3 -8.6Q-5.6 -7.7 1.5 -7.7Q8.3 -7.7 12.9 -8.4Q17.5 -9.1 19.8 -10.1Q22.2 -11.2 22.2 -12.4Q22.2 -13.8 19.1 -14.7Q16 -15.7 10.7 -16.3Q5.4 -17 -1.7 -17.7Q-9.8 -18.4 -17.5 -19.3Q-25.2 -20.2 -31.5 -21.6Q-37.8 -23.1 -41.4 -25.4Q-45.1 -27.6 -45.1 -31.1Q-45.1 -35 -40.1 -37.9Q-35.1 -40.7 -25.4 -42.4Q-15.7 -44 -1.5 -44Q12.5 -44 22.3 -42.4Q32.2 -40.8 37.5 -38Q42.8 -35.1 43.3 -31.3L20.1 -28.7Q20.1 -30.6 18.5 -32Q17 -33.4 14.3 -34.3Q11.5 -35.2 7.5 -35.7Q3.5 -36.2 -1.7 -36.2Q-7.8 -36.2 -12.1 -35.6Q-16.4 -35 -18.5 -34.1Q-20.6 -33.2 -20.6 -32Q-20.6 -30.4 -17.3 -29.5Q-13.9 -28.5 -8.2 -27.8Q-2.5 -27.1 4.4 -26.5Q11.4 -25.9 18.8 -25Q26.2 -24.2 32.7 -22.8Q39.1 -21.4 43 -19Q47 -16.6 47 -12.9Q47 -9 41.8 -6.1Q36.5 -3.2 26 -1.6Q15.6 0 0.1 0Z"/></g>
+      <g fill="none" stroke="#FFF9F2" stroke-width="17" stroke-linejoin="round" stroke-linecap="butt"><path id="sd-c1"/></g>
+      <g id="sd-ly"><path d="M15 -27C28 -29 28 -9 13 -10" fill="none" stroke="#1D1A18" stroke-width="4" stroke-linecap="round"/><path d="M-19 -35H17L14.5 -5Q14 0 9.5 0H-11.5Q-16 0 -16.5 -5Z" fill="#FF5A1F" stroke="#1D1A18" stroke-width="3.4" stroke-linejoin="round"/></g>
+    </svg></button>
     <div><h2 id="sdg-h">Sức khỏe tốt và cuộc sống hạnh phúc</h2>
       <p>Mục tiêu Phát triển Bền vững số 3 của Liên Hợp Quốc. "Đặt xuống" góp một phần nhỏ vào mục tiêu 3.4, nâng cao sức khỏe tâm thần và hạnh phúc, bắt đầu từ chính nơi làm việc.</p></div>
     <a class="btn line-b" href="https://sdgs.un.org/goals/goal3" target="_blank" rel="noopener">Tìm hiểu SDG 3 ↗</a>
   </div>
 </section>
+<script>
+{ /* SDG 3 đi bộ: đội ly, mệt dần, cúi xuống đặt ly, bật thẳng dậy rồi bước nhẹ tênh */
+const $=s=>document.getElementById(s),canh=$('sdg-canh'),chu=[...document.querySelectorAll('.sd-c')],ly=$('sd-ly'),c1=$('sd-c1'),c2=$('sd-c2'),bong=$('sd-bong'),dat=$('sd-dat');
+const HH=[62,46,42,44],NEN=338,CX=112,DAI=44,cl=(v,a=0,b=1)=>Math.max(a,Math.min(b,v)),sg=(t,a,b)=>cl((t-a)/(b-a)),mm=p=>p*p*(3-2*p),lo=(a,b,p)=>a+(b-a)*p,lx=(x,f,d)=>x<0?0:Math.exp(-d*x)*Math.sin(x*f*6.283);
+const vach=[0,1,2,3,4].map(i=>{const l=document.createElementNS('http://www.w3.org/2000/svg','path');dat.append(l);return l});
+const VONG=10.4,A=4.3,B=5.35,C=5.75,D=9.75;/* đội ly | cúi xuống | đặt ly | bật dậy, đi nhẹ | ly khác rơi */
+let bc=0,duong=0,lyX=0,truoc=0,nhay=-9;
+const chan=(e,hx,hy,f)=>{const s=((f/6.283)%1+1)%1,di=duoc,bx=s<.58?lo(1,-1,s/.58):lo(-1,1,mm((s-.58)/.42)),nh=s<.58?0:Math.sin((s-.58)/.42*Math.PI);
+  let x=hx+bx*24*di,y=NEN-7-nh*17*di-Math.max(0,cao);const dx=x-hx,dy=y-hy,d=Math.min(DAI*2-.5,Math.hypot(dx,dy)),g=Math.atan2(dy,dx),k=Math.acos(cl(d/(2*DAI),-1,1)),kx=hx+Math.cos(g-k)*DAI,ky=hy+Math.sin(g-k)*DAI;
+  x=hx+Math.cos(g)*d;y=hy+Math.sin(g)*d;const ng=nh*di*(s<.8?.5:-.35);e.setAttribute('d',`M${hx.toFixed(1)} ${hy.toFixed(1)}L${kx.toFixed(1)} ${ky.toFixed(1)}L${x.toFixed(1)} ${y.toFixed(1)}l${(17*Math.cos(ng)).toFixed(1)} ${(17*Math.sin(ng)).toFixed(1)}`)};
+let duoc=1,cao=0;
+const ve=(t,dt,tt)=>{const met=mm(sg(t,.2,A)),cui=mm(sg(t,A,B))*(1-(t>C?1:0)),bat=t-C,coLy=t<B||t>D+.36,nhe=t>C?1:0;
+  duoc=t<A?1:t<C+.45?Math.max(1-mm(sg(t,A,A+.35)),mm(sg(t,C+.2,C+.5))):1;
+  const nhip=(nhe?8.6:lo(6.6,3.4,met))*duoc;bc+=nhip*dt;const buoc=nhip*dt*8.4;duong+=buoc;
+  const nhayY=lx(tt-nhay,.9,3.2);cao=Math.max(0,(nhe?Math.max(0,lx(bat-.02,.95,3))*46:0)+Math.max(0,nhayY)*52);
+  const dap=t>D+.36?lx(t-D-.36,2.4,7):0,nen=lo(1,.84,met*(t<C?1:0))*(1-cui*.06)*(1+(nhe?lx(bat,1.7,3.4)*.16:0))*(1-dap*.22)*(1+lx(tt-nhay,1.6,4)*.1);
+  const nhun=Math.abs(Math.sin(bc))*(nhe?5:2.6)*duoc,hong=NEN-7-lo(80,64,met*(t<C?1:0))+cui*5+nhun-cao-(nhe?3:0)+dap*7;
+  let x=CX-cui*26,y=hong,g=0;const cx=(1+(1-nen)*.55);
+  chan(c2,x+5,y-5,bc+3.1416);chan(c1,x-5,y-5,bc);
+  chu.forEach((e,i)=>{const lac=Math.sin(bc*1-i*.75)*(nhe?3.4:2.4)*duoc*(i+1)*.55,uon=cui*[7,30,60,88][i],gu=met*(t<C?1:0)*[1,3,6,10][i]*(1-cui),nay=nhe?lx(bat-i*.05,1.5,3)*-13*(i+1)*.5:0;g=lac+uon+gu+nay+dap*(i+1)*1.5;
+    const r=g*Math.PI/180,hh=HH[i]*nen;e.setAttribute('transform',`translate(${x.toFixed(1)} ${y.toFixed(1)}) rotate(${g.toFixed(2)}) scale(${cx.toFixed(3)} ${nen.toFixed(3)})`);x+=Math.sin(r)*(hh+1.5);y-=Math.cos(r)*(hh+1.5)});
+  /* chiếc ly: trên đầu, đặt xuống đất, trôi lại phía sau, rồi một ly khác rơi xuống */
+  let lx1,ly1,lg=0,ls=1;if(t<B||t>=D+.36){const q=t<B?mm(sg(t,A+.35,B)):0;lx1=lo(x,x+16,q);ly1=lo(y,NEN+1,q);lg=g*(1-q);if(t>=D+.36)ls=1-lx(t-D-.36,2.4,8)*.2;lyX=lx1}
+  else if(t<D){if(t<B+.02)lyX=lx1??lyX;lyX-=t>C?buoc:0;lx1=lyX;ly1=NEN+1;ls=1-lx(t-B,2.4,9)*.22}
+  else{const p=sg(t,D,D+.36);lx1=x;ly1=lo(-6,y,p*p);lg=-14*(1-p)}
+  ly.setAttribute('transform',`translate(${lx1.toFixed(1)} ${ly1.toFixed(1)}) rotate(${lg.toFixed(2)}) scale(${(2-ls).toFixed(3)} ${ls.toFixed(3)})`);
+  bong.setAttribute('rx',(52+cui*24-cao*.35).toFixed(1));bong.setAttribute('cx',(CX+4+cui*20).toFixed(1));
+  vach.forEach((l,i)=>{const X=((i*76-duong)%380+380)%380-50;l.setAttribute('d',`M${X.toFixed(1)} ${i%2?354:361}h${i%2?20:34}`)})};
+let bd=0,raf=0;const chay=n=>{const s=n/1000;if(!truoc)truoc=s;const dt=Math.min(.05,s-truoc);truoc=s;bd+=dt;ve(bd%VONG,dt,bd);raf=requestAnimationFrame(chay)};
+ve(6.6,0,6.6);
+if(!matchMedia('(prefers-reduced-motion: reduce)').matches){new IntersectionObserver(e=>{cancelAnimationFrame(raf);truoc=0;if(e[0].isIntersecting)raf=requestAnimationFrame(chay)}).observe(canh);canh.addEventListener('click',()=>nhay=bd)}
+window.__sdg=(t)=>{bc=0;duong=0;bd=0;for(let i=0;i<t*60;i++){bd=i/60;ve(bd%VONG,1/60,bd)}};
+}
+</script>
 
 <script>
 document.documentElement.classList.add('js');
