@@ -56,12 +56,11 @@ footer{background:var(--or);color:var(--ink);padding:clamp(48px,6vw,88px) var(--
 .credits{display:flex;flex-wrap:wrap;gap:6px 32px;justify-content:space-between;font-size:14px;line-height:1.5}
 .sdg{padding:clamp(36px,4.5vw,56px) var(--gut)}
 .sdg-in{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:clamp(20px,3vw,40px);align-items:center}
-.sdg-tile{width:96px;height:96px;background:#4C9F38;border-radius:12px;display:flex;flex-direction:column;justify-content:space-between;padding:12px 14px;color:#fff}
-.sdg-tile small{font:600 13px/1 var(--fb)}
-.sdg-tile b{font:800 56px/.8 var(--fd)}
+.sdg-canh,.sdg-canh:hover{display:block;width:clamp(190px,19vw,240px);height:auto;min-height:0;padding:0;border:0;border-radius:22px;background:#4C9F38;overflow:hidden}
+.sdg-canh svg{display:block;width:100%;height:auto}
 .sdg h2{font-size:clamp(21px,2.1vw,27px);margin-bottom:8px}
 .sdg p{margin:0;font-size:15.5px;color:var(--mute);max-width:68ch}
-@media(max-width:820px){.sdg-in{grid-template-columns:auto minmax(0,1fr)}.sdg .btn{grid-column:1/-1;justify-self:start}.sdg-tile{width:76px;height:76px;padding:10px 11px}.sdg-tile b{font-size:42px}}
+@media(max-width:820px){.sdg-in{grid-template-columns:auto minmax(0,1fr)}.sdg .btn{grid-column:1/-1;justify-self:start}.sdg-canh,.sdg-canh:hover{width:170px}}
 @media(max-width:520px){.sdg-in{grid-template-columns:1fr}}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}html.js [data-r]{opacity:1;transform:none}}
 
@@ -110,15 +109,16 @@ label:has(:focus-visible){outline:3px solid #2F7FD6;outline-offset:3px}
   <div class="hang"><a class="btn main" href="index.html">Xem câu chuyện chiếc ly</a><a class="btn line-b" href="index.html#ho-tro">Tìm người để nói chuyện</a></div>
 </section>
 </main>
+<script src="cau-hinh.js"></script>
 <script>
 const THU=['Deadline','Tin nhắn sau giờ làm','Điểm số, KPI','Việc của người khác','So sánh với người khác','Cố làm cho hoàn hảo','Nỗi lo tiền bạc','Kỳ vọng của gia đình','Sợ làm ai thất vọng','Thiếu ngủ','Lo cho tương lai','Không dám từ chối'];
 const MAU=[['#FF5A1F','cam'],['#6FA8E0','xanh dương'],['#FFC629','vàng'],['#6DBB8B','xanh lá'],['#F08DB0','hồng']];
-const API='/api/ly',$=s=>document.querySelector(s);
+const API=window.MAY_CHU||'',$=s=>document.querySelector(s);
 const mug=c=>`<svg viewBox="0 0 70 60" aria-hidden="true"><path d="M50 16C68 13 69 41 47 41" fill="none" stroke="#1D1A18" stroke-width="4.5" stroke-linecap="round"/><path d="M5 5H53L49.6 50Q49 56 43 56H15Q9 56 8.4 50Z" fill="${MAU[c][0]}" stroke="#1D1A18" stroke-width="4" stroke-linejoin="round"/></svg>`;
 const rnd=n=>Array.from(crypto.getRandomValues(new Uint8Array(n)),b=>'abcdefghjkmnpqrstuvwxyz23456789'[b%31]).join('');
 const okKe=k=>/^[a-z0-9-]{1,24}$/.test(k||'');
-const goi=async(url,o={})=>{const c=new AbortController(),t=setTimeout(()=>c.abort(),8000);
-  try{const r=await fetch(url,{...o,signal:c.signal});const j=await r.json();return{ok:r.ok,j}}finally{clearTimeout(t)}};
+const goi=async(url,o={})=>{if(!API)throw 0;const c=new AbortController(),t=setTimeout(()=>c.abort(),20000);
+  try{const r=await fetch(url,{...o,signal:c.signal});const j=await r.json();return{ok:r.ok&&!j.loi,j}}finally{clearTimeout(t)}};
 const q=new URLSearchParams(location.search).get('ke'),ke=okKe(q)?q:'chung',KHOA='dat-xuong-ke-'+ke;
 const nho={doc(){try{return JSON.parse(localStorage.getItem(KHOA))}catch{return null}},ghi(v){try{localStorage.setItem(KHOA,JSON.stringify(v))}catch{}}};
 const mauDau=Math.floor(Math.random()*MAU.length);
@@ -133,7 +133,7 @@ let ma=rnd(12),dang=false;
 f.addEventListener('submit',async e=>{e.preventDefault();if(dang||!f.elements.chon.value)return;
   const l={chon:+f.elements.chon.value,mau:+f.elements.mau.value};
   dang=true;nut.disabled=true;nut.textContent='Đang đặt…';bao.className='bao';bao.textContent='';
-  let r=null;for(let i=0;i<3&&!r;i++){try{r=await goi(API,{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({ke,ma,...l})});if(!r.ok&&r.j.loi==='may-chu'){r=null;throw 0}}catch{if(i<2)await new Promise(s=>setTimeout(s,700*(i+1)))}}
+  let r=null;for(let i=0;i<3&&!r;i++){try{r=await goi(API,{method:'POST',headers:{'content-type':'text/plain;charset=utf-8'},body:JSON.stringify({viec:'ke',ke,ma,...l})});if(!r.ok&&r.j.loi==='may-chu'){r=null;throw 0}}catch{if(i<2)await new Promise(s=>setTimeout(s,700*(i+1)))}}
   dang=false;nut.disabled=false;nut.textContent='Đặt xuống';
   if(r&&r.ok){nho.ghi(l);xong(l)}
   else{bao.className='bao loi';bao.textContent=r&&r.j.loi==='day'?'Kệ này đầy rồi, nhờ người trình bày mở kệ mới nha.':'Chưa gửi được. Bạn kiểm tra mạng rồi bấm lại nha.'}});
