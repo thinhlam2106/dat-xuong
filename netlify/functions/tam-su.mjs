@@ -28,9 +28,9 @@ const docNhom = async dau => {
 const docChung = async () => {
   const [bai, bl] = await Promise.all([docNhom('hien/bai/'), docNhom('hien/bl/')]);
   const co = new Set(bai.map(b => b.ma));
-  return { bai: bai.sort((a, b) => a.luc - b.luc), bl: bl.filter(b => /^s[1-7]$/.test(b.bai) || co.has(b.bai)).sort((a, b) => a.luc - b.luc) };
+  return { bai: bai.sort((a, b) => a.luc - b.luc), bl: bl.filter(b => /^s[1-9]$/.test(b.bai) || co.has(b.bai)).sort((a, b) => a.luc - b.luc) };
 };
-const coBai = async ma => /^s[1-7]$/.test(ma) || !!(MA.test(ma) && await thu(k => k.get('hien/bai/' + ma)));
+const coBai = async ma => /^s[1-9]$/.test(ma) || !!(MA.test(ma) && await thu(k => k.get('hien/bai/' + ma)));
 const boKhoa = ({ khoa, gap, ...x }) => x;
 
 const laDuyet = req => {
@@ -61,6 +61,13 @@ export default async req => {
       if (co.blobs.length >= 5000 || co.blobs.some(x => x.key.includes(`/${b.ma}_`))) return tra({ ok: true });
       if (!(await coBai(b.bai))) return tra({ loi: 'khong-co' }, 404);
       await kho(false).set(`ly/${b.bai}/${b.ma}_${lau}`, '1');
+      return tra({ ok: true });
+    }
+
+    // bấm lần nữa để bỏ
+    if (b.viec === 'bo-ly') {
+      if (!ID.test(b.bai) || !MA.test(b.ma)) return tra({ loi: 'du-lieu' }, 400);
+      await Promise.all([0, 1, 2, 3, 4].map(l => kho(false).delete(`ly/${b.bai}/${b.ma}_${l}`)));
       return tra({ ok: true });
     }
 
